@@ -1,0 +1,56 @@
+name: Mac beta smoke test
+on:
+  push:
+    branches: [beta]
+    paths:
+      - 'beta-site/Resonance-*.zip'
+      - '.github/workflows/mac-beta.yml'
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install the packaged beta and load the sample
+        working-directory: beta-site
+        run: |
+          set -eu
+          uname -m
+          shasum -a 256 -c Resonance-B20.zip.sha256
+          unzip -q Resonance-B20.zip
+          cd Resonance-B20
+          V="$HOME/Library/Application Support/Resonance-B20/viewer" && python3.13 -I -m venv "$V" && "$V/bin/python" -I -m pip install --require-hashes -r requirements-mac.txt && "$V/bin/python" -I -m resonance.mac_preview --no-launch
+          for name in 'Resonance B20' 'Resonance B20 CPU'; do
+            plutil -lint "$HOME/Applications/$name.app/Contents/Info.plist"
+            test -x "$HOME/Applications/$name.app/Contents/MacOS/Resonance"
+          done
+          cd "$V/.."
+          QT_QPA_PLATFORM=offscreen "$V/bin/python" -I - <<'PY'
+          from pathlib import Path
+          from PySide6.QtWidgets import QApplication
+          from resonance.sample import sample_window
+          app=QApplication([])
+          for mode in ("cpu", "auto"):
+              w=sample_window(Path("sample.nii.gz"), mode)
+              w.show()
+              app.processEvents()
+              w.seek(63)
+              app.processEvents()
+              assert w.series.frame_index==63 and w.series.trace.size==64
+              assert not w.grab().isNull() and w.view.pixels[:,:,1].any()
+              print("Rendered",mode,w.view.renderer.device)
+              w.close()
+              w.deleteLater()
+              app.processEvents()
+          PY
