@@ -1,0 +1,71 @@
+name: Windows and Linux beta smoke tests
+on:
+  push:
+    branches: [beta]
+    paths:
+      - 'beta-site/Resonance-*-Windows.zip'
+      - 'beta-site/Resonance-*-Linux.zip'
+      - '.github/workflows/desktop-beta.yml'
+permissions:
+  contents: read
+jobs:
+  sample:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check release, install and render the bundled scan
+        working-directory: beta-site
+        shell: python
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          import hashlib, os, subprocess, sys, zipfile
+          from pathlib import Path
+          windows = sys.platform == "win32"
+          platform = "Windows" if windows else "Linux"
+          name = "Resonance-B22"
+          archive = Path(f"{name}-{platform}.zip")
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          assert Path(str(archive)+".sha256").read_text().split() == [digest,archive.name]
+          print(archive, digest, flush=True)
+          with zipfile.ZipFile(archive) as z:
+              assert all(f.startswith(name+"/") and ".." not in Path(f).parts for f in z.namelist())
+              z.extractall()
+          if windows:
+              cmd = [os.environ["COMSPEC"], "/d", "/c", "call", "Install Windows.cmd", "--no-launch"]
+              root = Path(os.environ["LOCALAPPDATA"]) / name
+              py = root / "viewer/Scripts/python.exe"
+          else:
+              cmd = ["/bin/sh", "Install Linux.sh", "--no-launch"]
+              root = Path.home() / ".local/share" / name
+              py = root / "viewer/bin/python"
+          subprocess.run(cmd, cwd=name, check=True, stdin=subprocess.DEVNULL)
+          code = """
+          from pathlib import Path
+          from PySide6.QtWidgets import QApplication
+          from resonance.sample import sample_window
+          app = QApplication([])
+          for mode in ("cpu","auto"):
+              w = sample_window(Path("sample.nii.gz"), mode)
+              w.show()
+              app.processEvents()
+              w.seek(63)
+              app.processEvents()
+              assert w.series.frame_index == 63 and w.series.trace.size == 64
+              assert not w.grab().isNull() and w.view.pixels[:,:,1].any()
+              print("Rendered",mode,w.view.renderer.device)
+              w.close()
+              w.deleteLater()
+              app.processEvents()
+          """
+          subprocess.run([py, "-I", "-c", code],cwd=root,check=True)

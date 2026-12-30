@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1016">
 <meta name="description" content="Download the Resonance desktop fMRI viewer beta and explore a 64-frame checkerboard scan on Mac, Windows or Linux.">
-<title>Resonance · B21 desktop beta</title>
+<title>Resonance · B22 desktop beta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eef5fa;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1280px,90%);margin:auto}
 header,footer,.brand,.cta,.status,figcaption{display:flex;align-items:center;gap:12px}header,footer,figcaption{justify-content:space-between}
@@ -28,7 +28,7 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <body>
 <header>
 <div class="brand"><svg aria-hidden="true" width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 17h5m4-7v14m6-21v28m6-24v20m6-15v10m5-5h4"/></svg>Resonance</div>
-<div class="status"><span class="dot"></span>Desktop beta / B21</div>
+<div class="status"><span class="dot"></span>Desktop beta / B22</div>
 </header>
 <main>
 <section class="hero">
@@ -38,8 +38,8 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <p class="intro">Rotate a 3D volume, follow linked slices and click a voxel to see its signal across 64 frames. The sample scan runs locally on your computer.</p>
 <div class="downloads" aria-label="Beta downloads">
 <a class="cta" href="#mac">Mac setup ↓</a>
-<a class="cta secondary" href="/Resonance-B21-Windows.zip" download>Windows ↓</a>
-<a class="cta secondary" href="/Resonance-B21-Linux.zip" download>Linux ↓</a>
+<a class="cta secondary" href="/Resonance-B22-Windows.zip" download>Windows ↓</a>
+<a class="cta secondary" href="/Resonance-B22-Linux.zip" download>Linux ↓</a>
 </div>
 <small>Separate ZIPs · 9.6 MB each · Online setup</small>
 </div>
@@ -55,22 +55,22 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 </div>
 <div id="mac"><h3>Mac setup · Apple silicon and Intel</h3>
 <p>Check <strong>Apple menu → About This Mac</strong> first. This preview requires macOS 13 or later. If the version is older, please report it to your coordinator.</p>
-<a class="cta" href="/Resonance-B21-Mac.zip" download>Download B21 for Mac ↓</a>
+<a class="cta" href="/Resonance-B22-Mac.zip" download>Download B22 for Mac ↓</a>
 <ol><li>Verify the ZIP checksum below and extract it. Open <strong>START HERE.txt</strong> in the fresh folder. Leave the other files in place. Keep Gatekeeper enabled.</li>
 <li>Install the standard <a href="https://www.python.org/downloads/macos/">Python 3.13 universal2 package</a> from Python.org if needed. Choose the latest 3.13 release. Follow its certificate setup instructions.</li>
-<li>In Finder select the extracted <strong>Resonance-B21</strong> folder. Choose <strong>Finder → Services → New Terminal at Folder</strong>. Copy this entire line, paste it into Terminal and press Return.</li></ol>
-<code>V="$HOME/Library/Application Support/Resonance-B21/viewer" &amp;&amp; python3.13 -I -m venv "$V" &amp;&amp; "$V/bin/python" -I -m pip install --require-hashes -r requirements-mac.txt &amp;&amp; "$V/bin/python" -I -m resonance.mac_preview</code>
-<p>Wait for the sample to open. Keep Python 3.13 installed. For offline use open <strong>Resonance B21</strong> or <strong>Resonance B21 CPU</strong> in your home Applications folder.</p></div>
+<li>In Finder select the extracted <strong>Resonance-B22</strong> folder. Choose <strong>Finder → Services → New Terminal at Folder</strong>. Copy this entire line, paste it into Terminal and press Return.</li></ol>
+<code>V="$HOME/Library/Application Support/Resonance-B22/viewer" &amp;&amp; python3.13 -I -m venv "$V" &amp;&amp; "$V/bin/python" -I -m pip install --require-hashes -r requirements-mac.txt &amp;&amp; "$V/bin/python" -I -m resonance.mac_preview</code>
+<p>Wait for the sample to open. Keep Python 3.13 installed. For offline use open <strong>Resonance B22</strong> or <strong>Resonance B22 CPU</strong> in your home Applications folder.</p></div>
 <p>This unsigned research preview opens the bundled sample. If your system blocks installation, keep security protections enabled and report the message to your test coordinator. This preview has no Apple notarization. Linux desktop testing is pending.</p>
-<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><a href="/Resonance-B21-Mac.zip.sha256" download>Mac checksum</a><code>d79244f2eacf552131c29bb4f606aa9a363b967ab0bba82c04af4baeea04f93e</code>
-<a href="/Resonance-B21-Windows.zip.sha256" download>Windows checksum</a><code>8cdf328064cc89dbbe2e74a807a4cfb971bba60c1b58e5f46d438ad9c6bdcabe</code>
-<a href="/Resonance-B21-Linux.zip.sha256" download>Linux checksum</a><code>162fc1f8e6b84eb3ebadbce134581c2f481ce5a764bb2f5972e8f16ee39a7079</code></details>
-<details><summary>What changed in B21?</summary>
-<p>The Mac ZIP contains only the Mac setup files and sample. B21 adds eight anatomical auditory parcels and a measure of how stable each calibration is across time blocks. We tested the method on six participants in a music and animation experiment. The download includes the analysis code and one public sample for testing the viewer. Study-specific data and research results stay outside the package.</p>
-<p>Already have B20? Install B21 alongside it and use the new <strong>Resonance B21</strong> launcher.</p></details>
+<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><a href="/Resonance-B22-Mac.zip.sha256" download>Mac checksum</a><code>33d58213b89b7d7f4fc8d002d5d3471cb96418a00d5e40c41a5ec774e901c66a</code>
+<a href="/Resonance-B22-Windows.zip.sha256" download>Windows checksum</a><code>10257ad29f298b851cf8332348c3ca93206809ef917e0b9eda8e14d255f0b4bd</code>
+<a href="/Resonance-B22-Linux.zip.sha256" download>Linux checksum</a><code>e9732bcf579008b791a7bd75c4a322426a436ed2edda0d31424752e8eae379d2</code></details>
+<details><summary>What changed in B22?</summary>
+<p>The Mac ZIP contains only the Mac setup files and sample. B22 compares two ways to locate auditory cortex in six additional participants. The research viewer displays the selected parcel on the participant’s scan and shows how sensitive its location is to a 1 mm registration shift. The download includes the analysis code and one public sample for testing the viewer. Study-specific data and research results stay outside the package.</p>
+<p>Already have B21? Install B22 alongside it and use the new <strong>Resonance B22</strong> launcher.</p></details>
 <h2>What to test</h2>
 <p>Play several frames, click a voxel and check that all three slices follow it. Reopen the viewer offline and try the CPU launcher. Share your OS version, graphics adapter and any errors with your test coordinator. Omit private paths and scans.</p>
 </section>
 </main>
-<footer><span>Resonance B21 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
+<footer><span>Resonance B22 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
 </body></html>
