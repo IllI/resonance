@@ -38,7 +38,7 @@ jobs:
           from pathlib import Path
           windows = sys.platform == "win32"
           platform = "Windows" if windows else "Linux"
-          name = "Resonance-B25"
+          name = "Resonance-B26"
           archive = Path(f"{name}-{platform}.zip")
           digest = hashlib.sha256(archive.read_bytes()).hexdigest()
           assert Path(str(archive)+".sha256").read_text().split() == [digest,archive.name]

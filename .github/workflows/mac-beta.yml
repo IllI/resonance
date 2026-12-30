@@ -27,16 +27,16 @@ jobs:
         run: |
           set -eu
           uname -m
-          shasum -a 256 -c Resonance-B25-Mac.zip.sha256
-          unzip -q Resonance-B25-Mac.zip
-          cd Resonance-B25
+          shasum -a 256 -c Resonance-B26-Mac.zip.sha256
+          unzip -q Resonance-B26-Mac.zip
+          cd Resonance-B26
           test -f "START HERE.txt"
           test -f payload/requirements-mac.txt
           test "$(find . -maxdepth 1 -type f | wc -l | tr -d ' ')" = 1
           test ! -e payload/SAMPLE.md
           if find . -type f | grep -Ei '\.(command|sh|cmd|ps1|py)$'; then exit 1; fi
-          V="$HOME/Library/Application Support/Resonance-B25/viewer" && { test -f payload/requirements-mac.txt || { echo "Open Terminal at the extracted Resonance-B25 folder and try again."; false; }; } && python3.13 -I -m venv "$V" && "$V/bin/python" -I -m pip install --require-hashes -r payload/requirements-mac.txt && "$V/bin/python" -I -m resonance.mac_preview --no-launch
-          for name in 'Resonance B25' 'Resonance B25 CPU'; do
+          V="$HOME/Library/Application Support/Resonance-B26/viewer" && { test -f payload/requirements-mac.txt || { echo "Open Terminal at the extracted Resonance-B26 folder and try again."; false; }; } && python3.13 -I -m venv "$V" && "$V/bin/python" -I -m pip install --require-hashes -r payload/requirements-mac.txt && "$V/bin/python" -I -m resonance.mac_preview --no-launch
+          for name in 'Resonance B26' 'Resonance B26 CPU'; do
             plutil -lint "$HOME/Applications/$name.app/Contents/Info.plist"
             test -x "$HOME/Applications/$name.app/Contents/MacOS/Resonance"
           done
