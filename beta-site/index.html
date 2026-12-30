@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1016">
+<meta name="description" content="Download the Resonance desktop fMRI viewer beta and explore a 64-frame checkerboard scan on Mac, Windows or Linux.">
+<title>Resonance · B17 desktop beta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eef5fa;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1280px,90%);margin:auto}
+header,footer,.brand,.cta,.status,figcaption{display:flex;align-items:center;gap:12px}header,footer,figcaption{justify-content:space-between}
+header,footer{padding:24px 0;border-bottom:1px solid #24323f}.brand{font-weight:650;font-size:21px;letter-spacing:-.7px}
+svg,.tag,a{color:#77ead3}a{text-underline-offset:4px}.status,.tag,figcaption,code{font:13px/1.5 ui-monospace,monospace}
+.status{color:#9bafc3}.dot{background:#74e7cb;height:7px;width:7px;border-radius:100%}
+.hero{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:4vw;margin:clamp(50px,7vw,105px) 0}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(46px,5.2vw,76px);line-height:1.025;letter-spacing:-.065em;margin:17px 0 24px;font-weight:620}
+h1 span{color:#82e4d1}p,figcaption,footer,details{color:#afbfce}.intro{font-size:18px;max-width:430px}.cta{color:#091613;background:#83efda;border-radius:9px;width:fit-content;font-weight:680;text-decoration:none;padding:15px 22px;margin:28px 0 12px}.cta:hover{background:#b1ffec}.cta svg{color:inherit}
+small,.tag{letter-spacing:.04em}small{color:#98adbf}.tag{text-transform:uppercase;letter-spacing:.13em}
+figure img{width:100%;height:auto;display:block;border:1px solid #314251;border-radius:12px;box-shadow:0 22px 80px #031019}figcaption{margin-top:14px;flex-wrap:wrap}
+h2{font-size:30px;letter-spacing:-1px;margin:0 0 8px}h3{font-size:19px;margin:0 0 8px}
+.setup,footer{border-top:1px solid #24323f;padding:34px 0}.systems{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:32px 0}
+article{border-left:2px solid #375061;padding-left:20px}article p{font-size:15px}strong{color:#e2eef6;font-weight:580}
+details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:anywhere}footer{font-size:14px;flex-wrap:wrap}footer a{color:#c0ccda}
+@media(max-width:900px){.hero,.systems{grid-template-columns:1fr;gap:32px}.intro{max-width:600px}h1 br{display:none}h1{font-size:clamp(46px,9vw,76px)}.status,figcaption{font-size:11px}.hero{margin:44px 0}.brand{font-size:18px}.brand svg{width:30px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 17h5m4-7v14m6-21v28m6-24v20m6-15v10m5-5h4"/></svg>Resonance</div>
+<div class="status"><span class="dot"></span>Desktop beta / B17</div>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="tag">4D fMRI viewer</div>
+<h1>Explore a <br>brain scan <br><span>over time.</span></h1>
+<p class="intro">Rotate a 3D volume, follow linked slices and click a voxel to see its signal across 64 frames. The sample scan runs locally on your computer.</p>
+<a class="cta" href="/Resonance-B17.zip" download><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Download B17 beta</a>
+<small>ZIP · 9.6 MB · macOS, Windows and Linux</small>
+</div>
+<figure><img src="/viewer.png" width="1340" height="840" alt="The Resonance desktop viewer displaying the included scan, linked slice views and voxel signal"><figcaption><span>Checkerboard experiment</span><span>64 frames · 2 s per frame</span></figcaption></figure>
+</section>
+<section class="setup">
+<h2>Install the viewer</h2>
+<p>Extract the entire ZIP and read <strong>START HERE.txt</strong>. Keep the payload folder beside the installer. First setup requires internet access and 2 GB of free space.</p>
+<div class="systems">
+<article><h3>macOS</h3><p>On macOS 13 or later, open <strong>Install Mac.command</strong>. Supports Apple silicon and Intel.</p></article>
+<article><h3>Windows</h3><p>On Windows 10 or 11 x64, open <strong>Install Windows.cmd</strong>. Keep the window open until setup finishes.</p></article>
+<article><h3>Linux</h3><p>On an x86-64 or ARM64 desktop, run <strong>sh "Install Linux.sh"</strong> in the extracted folder. See the included notes for Qt requirements.</p></article>
+</div>
+<p>This unsigned research preview opens the bundled sample. If your system blocks installation, keep security protections enabled and report the message to your test coordinator. Native Mac and Linux testing is pending.</p>
+<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><code>76f2714160f52e23fda6b2382dbabe0734ff8d644aa73685f74e67d87cade75b</code><p><a href="/Resonance-B17.zip.sha256" download>Download checksum</a></p></details>
+<h2>What to test</h2>
+<p>Play several frames, click a voxel and check that all three slices follow it. Reopen the viewer offline and try the CPU launcher. Share your OS version, graphics adapter and any errors with your test coordinator. Omit private paths and scans.</p>
+</section>
+</main>
+<footer><span>Resonance B17 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
+</body></html>
