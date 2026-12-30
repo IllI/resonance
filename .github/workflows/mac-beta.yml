@@ -27,11 +27,14 @@ jobs:
         run: |
           set -eu
           uname -m
-          shasum -a 256 -c Resonance-B20.zip.sha256
-          unzip -q Resonance-B20.zip
-          cd Resonance-B20
-          V="$HOME/Library/Application Support/Resonance-B20/viewer" && python3.13 -I -m venv "$V" && "$V/bin/python" -I -m pip install --require-hashes -r requirements-mac.txt && "$V/bin/python" -I -m resonance.mac_preview --no-launch
-          for name in 'Resonance B20' 'Resonance B20 CPU'; do
+          shasum -a 256 -c Resonance-B21-Mac.zip.sha256
+          unzip -q Resonance-B21-Mac.zip
+          cd Resonance-B21
+          test -f "START HERE.txt"
+          test -f requirements-mac.txt
+          if find . -type f | grep -Ei '\.(command|sh|cmd|ps1|py)$'; then exit 1; fi
+          V="$HOME/Library/Application Support/Resonance-B21/viewer" && python3.13 -I -m venv "$V" && "$V/bin/python" -I -m pip install --require-hashes -r requirements-mac.txt && "$V/bin/python" -I -m resonance.mac_preview --no-launch
+          for name in 'Resonance B21' 'Resonance B21 CPU'; do
             plutil -lint "$HOME/Applications/$name.app/Contents/Info.plist"
             test -x "$HOME/Applications/$name.app/Contents/MacOS/Resonance"
           done
