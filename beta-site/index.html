@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1016">
 <meta name="description" content="Download the Resonance desktop fMRI viewer beta and explore a 64-frame checkerboard scan on Mac, Windows or Linux.">
-<title>Resonance · B31 desktop beta</title>
+<title>Resonance · B32 desktop beta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eef5fa;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1280px,90%);margin:auto}
 header,footer,.brand,.cta,.status,figcaption{display:flex;align-items:center;gap:12px}header,footer,figcaption{justify-content:space-between}
@@ -28,7 +28,7 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <body>
 <header>
 <div class="brand"><svg aria-hidden="true" width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 17h5m4-7v14m6-21v28m6-24v20m6-15v10m5-5h4"/></svg>Resonance</div>
-<div class="status"><span class="dot"></span>Desktop beta / B31</div>
+<div class="status"><span class="dot"></span>Desktop beta / B32</div>
 </header>
 <main>
 <section class="hero">
@@ -38,8 +38,8 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <p class="intro">Rotate a 3D volume, follow linked slices and click a voxel to see its signal across 64 frames. The sample scan runs locally on your computer.</p>
 <div class="downloads" aria-label="Beta downloads">
 <a class="cta" href="#mac">Mac setup ↓</a>
-<a class="cta secondary" href="/Resonance-B31-Windows.zip" download>Windows ↓</a>
-<a class="cta secondary" href="/Resonance-B31-Linux.zip" download>Linux ↓</a>
+<a class="cta secondary" href="/Resonance-B32-Windows.zip" download>Windows ↓</a>
+<a class="cta secondary" href="/Resonance-B32-Linux.zip" download>Linux ↓</a>
 </div>
 <small>Separate ZIPs · 9.6 MB each · Online setup</small>
 </div>
@@ -55,22 +55,22 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 </div>
 <div id="mac"><h3>Mac setup · Apple silicon and Intel</h3>
 <p>Check <strong>Apple menu → About This Mac</strong> first. This preview requires macOS 13 or later. If the version is older, please report it to your coordinator.</p>
-<a class="cta" href="/Resonance-B31-Mac.zip" download>Download B31 for Mac ↓</a>
-<ol><li>Verify the ZIP checksum below and extract it. Open <strong>START HERE.txt</strong> in <strong>Resonance-B31</strong>. It opens as text. Leave the <strong>payload</strong> folder closed. If you see “Checkerboard fMRI preview” in an editor, you’re reading the scan credits. Continue with the steps here. Keep Gatekeeper enabled.</li>
+<a class="cta" href="/Resonance-B32-Mac.zip" download>Download B32 for Mac ↓</a>
+<ol><li>Verify the ZIP checksum below and extract it. Open <strong>START HERE.txt</strong> in <strong>Resonance-B32</strong>. It opens as text. Leave the <strong>payload</strong> folder closed. If you see “Checkerboard fMRI preview” in an editor, you’re reading the scan credits. Continue with the steps here. Keep Gatekeeper enabled.</li>
 <li>Install the standard <a href="https://www.python.org/downloads/macos/">Python 3.13 universal2 package</a> from Python.org if needed. Choose the latest 3.13 release. Follow its certificate setup instructions.</li>
-<li>In Finder select the extracted <strong>Resonance-B31</strong> folder. Choose <strong>Finder → Services → New Terminal at Folder</strong>. Copy this entire line, paste it into Terminal and press Return.</li></ol>
-<code>V="$HOME/Library/Application Support/Resonance-B31/viewer" &amp;&amp; { test -f payload/requirements-mac.txt || { echo "Open Terminal at the extracted Resonance-B31 folder and try again."; false; }; } &amp;&amp; python3.13 -I -m venv "$V" &amp;&amp; "$V/bin/python" -I -m pip install --require-hashes -r payload/requirements-mac.txt &amp;&amp; "$V/bin/python" -I -m resonance.mac_preview</code>
-<p>The viewer should open automatically and show three brain slices and a 3D view. Keep Python 3.13 installed. For offline use open <strong>Resonance B31</strong> or <strong>Resonance B31 CPU</strong> in your home Applications folder.</p></div>
+<li>In Finder select the extracted <strong>Resonance-B32</strong> folder. Choose <strong>Finder → Services → New Terminal at Folder</strong>. Copy this entire line, paste it into Terminal and press Return.</li></ol>
+<code>V="$HOME/Library/Application Support/Resonance-B32/viewer" &amp;&amp; { test -f payload/requirements-mac.txt || { echo "Open Terminal at the extracted Resonance-B32 folder and try again."; false; }; } &amp;&amp; python3.13 -I -m venv "$V" &amp;&amp; "$V/bin/python" -I -m pip install --require-hashes -r payload/requirements-mac.txt &amp;&amp; "$V/bin/python" -I -m resonance.mac_preview</code>
+<p>The viewer should open automatically and show three brain slices and a 3D view. Keep Python 3.13 installed. For offline use open <strong>Resonance B32</strong> or <strong>Resonance B32 CPU</strong> in your home Applications folder.</p></div>
 <p>This unsigned research preview opens the bundled sample. If your system blocks installation, keep security protections enabled and report the message to your test coordinator. This preview has no Apple notarization. Linux desktop testing is pending.</p>
-<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><a href="/Resonance-B31-Mac.zip.sha256" download>Mac checksum</a><code>f9c6562aa96d06e018a19cd0b605573611e5ed571d8ed1583417b87492ee7223</code>
-<a href="/Resonance-B31-Windows.zip.sha256" download>Windows checksum</a><code>2e7892fbf6961ca67954445a67ba86ba7680e1d6e29ba7b12ad07fc67849c865</code>
-<a href="/Resonance-B31-Linux.zip.sha256" download>Linux checksum</a><code>bd4fc278c85315ee18a40f9a8e5a414e0a07b82e57a7766eaaf2ddc43f27e28d</code></details>
-<details><summary>What changed in B31?</summary>
-<p>B31 tests how to recover missed tissue in Heschl’s gyrus while limiting outward growth. It also compares auditory forecasts across different measurement regions. The download includes the analysis code and the public checkerboard sample. The comparison viewers use separately prepared research data. Mac setup begins in START HERE.txt.</p>
-<p>Already have B30? Install B31 alongside it and use the new <strong>Resonance B31</strong> launcher.</p></details>
+<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><a href="/Resonance-B32-Mac.zip.sha256" download>Mac checksum</a><code>c2bd1aaf82a33c04ff414bc36bf7caa049295829af154284d2765bffcfb7a266</code>
+<a href="/Resonance-B32-Windows.zip.sha256" download>Windows checksum</a><code>a4dc52a38bfd96cedc6c78027c87534eff9cdaab8c0d4306fe254ffdf2e681a5</code>
+<a href="/Resonance-B32-Linux.zip.sha256" download>Linux checksum</a><code>30fac4a8c04adf7c75a486ac5c2f451c6e0aaf4dd2fdc2f8e0f5b55de320ea35</code></details>
+<details><summary>What changed in B32?</summary>
+<p>B32 tests where anatomical models disagree on the boundary of Heschl’s gyrus and compares auditory voxels selected by task prediction with an equal number selected by anatomy. The download includes the analysis code and the public checkerboard sample. The comparison viewers use separately prepared research data. Mac setup begins in START HERE.txt.</p>
+<p>Already have B31? Install B32 alongside it and use the new <strong>Resonance B32</strong> launcher.</p></details>
 <h2>What to test</h2>
 <p>Play several frames, click a voxel and check that all three slices follow it. Reopen the viewer offline and try the CPU launcher. Share your OS version, graphics adapter and any errors with your test coordinator. Omit private paths and scans.</p>
 </section>
 </main>
-<footer><span>Resonance B31 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
+<footer><span>Resonance B32 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
 </body></html>
