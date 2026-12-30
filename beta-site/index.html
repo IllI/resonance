@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1016">
 <meta name="description" content="Download the Resonance desktop fMRI viewer beta and explore a 64-frame checkerboard scan on Mac, Windows or Linux.">
-<title>Resonance · B19 desktop beta</title>
+<title>Resonance · B20 desktop beta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eef5fa;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1280px,90%);margin:auto}
 header,footer,.brand,.cta,.status,figcaption{display:flex;align-items:center;gap:12px}header,footer,figcaption{justify-content:space-between}
@@ -20,14 +20,14 @@ figure img{width:100%;height:auto;display:block;border:1px solid #314251;border-
 h2{font-size:30px;letter-spacing:-1px;margin:0 0 8px}h3{font-size:19px;margin:0 0 8px}
 .setup,footer{border-top:1px solid #24323f;padding:34px 0}.systems{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:32px 0}
 article{border-left:2px solid #375061;padding-left:20px}article p{font-size:15px}strong{color:#e2eef6;font-weight:580}
-details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:anywhere}footer{font-size:14px;flex-wrap:wrap}footer a{color:#c0ccda}
+details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:anywhere}#mac code{display:block;user-select:all;background:#080f18;padding:16px;border-radius:10px;color:#b1f7e9}#mac{scroll-margin-top:20px}#mac li{margin-bottom:10px;line-height:1.55}footer{font-size:14px;flex-wrap:wrap}footer a{color:#c0ccda}
 @media(max-width:900px){.hero,.systems{grid-template-columns:1fr;gap:32px}.intro{max-width:600px}h1 br{display:none}h1{font-size:clamp(46px,9vw,76px)}.status,figcaption{font-size:11px}.hero{margin:44px 0}.brand{font-size:18px}.brand svg{width:30px}}
 </style>
 </head>
 <body>
 <header>
 <div class="brand"><svg aria-hidden="true" width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 17h5m4-7v14m6-21v28m6-24v20m6-15v10m5-5h4"/></svg>Resonance</div>
-<div class="status"><span class="dot"></span>Desktop beta / B19</div>
+<div class="status"><span class="dot"></span>Desktop beta / B20</div>
 </header>
 <main>
 <section class="hero">
@@ -35,8 +35,8 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <div class="tag">4D fMRI viewer</div>
 <h1>Explore a <br>brain scan <br><span>over time.</span></h1>
 <p class="intro">Rotate a 3D volume, follow linked slices and click a voxel to see its signal across 64 frames. The sample scan runs locally on your computer.</p>
-<a class="cta" href="/Resonance-B19.zip" download><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Download B19 beta</a>
-<small>ZIP · 9.6 MB · macOS, Windows and Linux</small>
+<a class="cta" href="/Resonance-B20.zip" download><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Download B20 beta</a>
+<small>ZIP · 9.6 MB · macOS, Windows and Linux</small><p><a href="#mac">Installing on Mac? Follow the new setup steps ↓</a></p>
 </div>
 <figure><img src="/viewer.png" width="1340" height="840" alt="The Resonance desktop viewer displaying the included scan, linked slice views and voxel signal"><figcaption><span>Checkerboard experiment</span><span>64 frames · 2 s per frame</span></figcaption></figure>
 </section>
@@ -44,18 +44,24 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <h2>Install the viewer</h2>
 <p>Extract the entire ZIP and read <strong>START HERE.txt</strong>. Keep the payload folder beside the installer. First setup requires internet access and 2 GB of free space.</p>
 <div class="systems">
-<article><h3>macOS</h3><p>On macOS 13 or later, open <strong>Install Mac.command</strong>. Supports Apple silicon and Intel.</p></article>
+<article><h3>macOS</h3><p>On macOS 13 or later, use <a href="#mac">Python 3.13 and pip</a>. B20 retires the unsigned Mac command file.</p></article>
 <article><h3>Windows</h3><p>On Windows 10 or 11 x64, open <strong>Install Windows.cmd</strong>. Keep the window open until setup finishes.</p></article>
 <article><h3>Linux</h3><p>On an x86-64 or ARM64 desktop, run <strong>sh "Install Linux.sh"</strong> in the extracted folder. See the included notes for Qt requirements.</p></article>
 </div>
-<p>This unsigned research preview opens the bundled sample. If your system blocks installation, keep security protections enabled and report the message to your test coordinator. Native Mac and Linux testing is pending.</p>
-<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><code>4ede1d3cc6403e4275ac79ca1bd3f775b0afeb991bd5b6d895b549b5b5bfeabb</code><p><a href="/Resonance-B19.zip.sha256" download>Download checksum</a></p></details>
-<details><summary>What changed in B19?</summary>
-<p>This release adds tools to inspect auditory response calibration and shared activity across brain regions. Testing covered 120 held-out runs, including all 20 participants in the StudyForrest music study. The download includes the analysis code and one public sample for testing the viewer. Study-specific data and research results stay outside the package.</p>
-<p>Already have B18? Install B19 alongside it and use the new <strong>Resonance B19</strong> launcher.</p></details>
+<div id="mac"><h3>Mac setup · Apple silicon and Intel</h3>
+<ol><li>Use a fresh B20 download. Verify the ZIP digest below before extracting it. Leave Gatekeeper enabled.</li>
+<li>Install the standard <a href="https://www.python.org/downloads/macos/">Python 3.13 universal2 package</a> from Python.org if needed. Choose the latest 3.13 release. Follow its certificate setup instructions.</li>
+<li>In Finder select the extracted <strong>Resonance-B20</strong> folder. Choose <strong>Finder → Services → New Terminal at Folder</strong>. Paste this line into Terminal and press Return.</li></ol>
+<code>V="$HOME/Library/Application Support/Resonance-B20/viewer" &amp;&amp; python3.13 -I -m venv "$V" &amp;&amp; "$V/bin/python" -I -m pip install --require-hashes -r requirements-mac.txt &amp;&amp; "$V/bin/python" -I -m resonance.mac_preview</code>
+<p>Wait for the sample to open. Keep Python 3.13 installed. For offline use open <strong>Resonance B20</strong> or <strong>Resonance B20 CPU</strong> in your home Applications folder.</p></div>
+<p>This unsigned research preview opens the bundled sample. If your system blocks installation, keep security protections enabled and report the message to your test coordinator. This preview has no Apple notarization. Linux desktop testing is pending.</p>
+<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><code>876bf8de205a0b74eec833b6a16eb2b3c03d2bcf9bbbc5fe61195269a38713b1</code><p><a href="/Resonance-B20.zip.sha256" download>Download checksum</a></p></details>
+<details><summary>What changed in B20?</summary>
+<p>This release adds reliability weighting for auditory predictions and a way to select cortical sectors using structural MRI. We tested the models on 38 additional music runs from 19 StudyForrest listeners. The download includes the analysis code and one public sample for testing the viewer. Study-specific data and research results stay outside the package.</p>
+<p>Already have B19? Install B20 alongside it and use the new <strong>Resonance B20</strong> launcher.</p></details>
 <h2>What to test</h2>
 <p>Play several frames, click a voxel and check that all three slices follow it. Reopen the viewer offline and try the CPU launcher. Share your OS version, graphics adapter and any errors with your test coordinator. Omit private paths and scans.</p>
 </section>
 </main>
-<footer><span>Resonance B19 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
+<footer><span>Resonance B20 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
 </body></html>
