@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1016">
 <meta name="description" content="Download the Resonance desktop fMRI viewer beta and explore a 64-frame checkerboard scan on Mac, Windows or Linux.">
-<title>Resonance · B27 desktop beta</title>
+<title>Resonance · B28 desktop beta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eef5fa;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1280px,90%);margin:auto}
 header,footer,.brand,.cta,.status,figcaption{display:flex;align-items:center;gap:12px}header,footer,figcaption{justify-content:space-between}
@@ -28,7 +28,7 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <body>
 <header>
 <div class="brand"><svg aria-hidden="true" width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 17h5m4-7v14m6-21v28m6-24v20m6-15v10m5-5h4"/></svg>Resonance</div>
-<div class="status"><span class="dot"></span>Desktop beta / B27</div>
+<div class="status"><span class="dot"></span>Desktop beta / B28</div>
 </header>
 <main>
 <section class="hero">
@@ -38,8 +38,8 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <p class="intro">Rotate a 3D volume, follow linked slices and click a voxel to see its signal across 64 frames. The sample scan runs locally on your computer.</p>
 <div class="downloads" aria-label="Beta downloads">
 <a class="cta" href="#mac">Mac setup ↓</a>
-<a class="cta secondary" href="/Resonance-B27-Windows.zip" download>Windows ↓</a>
-<a class="cta secondary" href="/Resonance-B27-Linux.zip" download>Linux ↓</a>
+<a class="cta secondary" href="/Resonance-B28-Windows.zip" download>Windows ↓</a>
+<a class="cta secondary" href="/Resonance-B28-Linux.zip" download>Linux ↓</a>
 </div>
 <small>Separate ZIPs · 9.6 MB each · Online setup</small>
 </div>
@@ -55,22 +55,22 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 </div>
 <div id="mac"><h3>Mac setup · Apple silicon and Intel</h3>
 <p>Check <strong>Apple menu → About This Mac</strong> first. This preview requires macOS 13 or later. If the version is older, please report it to your coordinator.</p>
-<a class="cta" href="/Resonance-B27-Mac.zip" download>Download B27 for Mac ↓</a>
-<ol><li>Verify the ZIP checksum below and extract it. Open <strong>START HERE.txt</strong> in <strong>Resonance-B27</strong>. It opens as text. Leave the <strong>payload</strong> folder closed. If you see “Checkerboard fMRI preview” in an editor, you’re reading the scan credits. Continue with the steps here. Keep Gatekeeper enabled.</li>
+<a class="cta" href="/Resonance-B28-Mac.zip" download>Download B28 for Mac ↓</a>
+<ol><li>Verify the ZIP checksum below and extract it. Open <strong>START HERE.txt</strong> in <strong>Resonance-B28</strong>. It opens as text. Leave the <strong>payload</strong> folder closed. If you see “Checkerboard fMRI preview” in an editor, you’re reading the scan credits. Continue with the steps here. Keep Gatekeeper enabled.</li>
 <li>Install the standard <a href="https://www.python.org/downloads/macos/">Python 3.13 universal2 package</a> from Python.org if needed. Choose the latest 3.13 release. Follow its certificate setup instructions.</li>
-<li>In Finder select the extracted <strong>Resonance-B27</strong> folder. Choose <strong>Finder → Services → New Terminal at Folder</strong>. Copy this entire line, paste it into Terminal and press Return.</li></ol>
-<code>V="$HOME/Library/Application Support/Resonance-B27/viewer" &amp;&amp; { test -f payload/requirements-mac.txt || { echo "Open Terminal at the extracted Resonance-B27 folder and try again."; false; }; } &amp;&amp; python3.13 -I -m venv "$V" &amp;&amp; "$V/bin/python" -I -m pip install --require-hashes -r payload/requirements-mac.txt &amp;&amp; "$V/bin/python" -I -m resonance.mac_preview</code>
-<p>The viewer should open automatically and show three brain slices and a 3D view. Keep Python 3.13 installed. For offline use open <strong>Resonance B27</strong> or <strong>Resonance B27 CPU</strong> in your home Applications folder.</p></div>
+<li>In Finder select the extracted <strong>Resonance-B28</strong> folder. Choose <strong>Finder → Services → New Terminal at Folder</strong>. Copy this entire line, paste it into Terminal and press Return.</li></ol>
+<code>V="$HOME/Library/Application Support/Resonance-B28/viewer" &amp;&amp; { test -f payload/requirements-mac.txt || { echo "Open Terminal at the extracted Resonance-B28 folder and try again."; false; }; } &amp;&amp; python3.13 -I -m venv "$V" &amp;&amp; "$V/bin/python" -I -m pip install --require-hashes -r payload/requirements-mac.txt &amp;&amp; "$V/bin/python" -I -m resonance.mac_preview</code>
+<p>The viewer should open automatically and show three brain slices and a 3D view. Keep Python 3.13 installed. For offline use open <strong>Resonance B28</strong> or <strong>Resonance B28 CPU</strong> in your home Applications folder.</p></div>
 <p>This unsigned research preview opens the bundled sample. If your system blocks installation, keep security protections enabled and report the message to your test coordinator. This preview has no Apple notarization. Linux desktop testing is pending.</p>
-<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><a href="/Resonance-B27-Mac.zip.sha256" download>Mac checksum</a><code>9127381cfcebf81b5ed32333b1ad7919eb8c58cb4ffeccc46c71afb8027b2d92</code>
-<a href="/Resonance-B27-Windows.zip.sha256" download>Windows checksum</a><code>eda551c3e4dbbdc6a6699795a735c3890b26da3e6d0e0cbe2b0d0d085fb5fa66</code>
-<a href="/Resonance-B27-Linux.zip.sha256" download>Linux checksum</a><code>584461c514afe1bc68436a13d8efbc332f1fa4e605015e9608472b541e49de33</code></details>
-<details><summary>What changed in B27?</summary>
-<p>B27 locally aligns the left and right transverse temporal gyri and tests auditory response predictions on a third visit. The download includes the analysis code and the public checkerboard sample. The comparison viewers use separately prepared research data. Mac setup begins in START HERE.txt.</p>
-<p>Already have B24? Install B27 alongside it and use the new <strong>Resonance B27</strong> launcher.</p></details>
+<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><a href="/Resonance-B28-Mac.zip.sha256" download>Mac checksum</a><code>f5528934cb41386ff06c35e9578630154d1a1d5d75512a261d797ccd6d0648fc</code>
+<a href="/Resonance-B28-Windows.zip.sha256" download>Windows checksum</a><code>ffc999b85d3d5be903073d7f1cdb738eac8b841a9d24003364a8457c059a656b</code>
+<a href="/Resonance-B28-Linux.zip.sha256" download>Linux checksum</a><code>b57f3b8670fb683337da2b726d7d342fc093b3eec4bad090d83c7a306be47931</code></details>
+<details><summary>What changed in B28?</summary>
+<p>B28 tests whether extending the boundary of Heschl’s gyrus improves anatomical coverage and auditory prediction across visits. The download includes the analysis code and the public checkerboard sample. The comparison viewers use separately prepared research data. Mac setup begins in START HERE.txt.</p>
+<p>Already have B27? Install B28 alongside it and use the new <strong>Resonance B28</strong> launcher.</p></details>
 <h2>What to test</h2>
 <p>Play several frames, click a voxel and check that all three slices follow it. Reopen the viewer offline and try the CPU launcher. Share your OS version, graphics adapter and any errors with your test coordinator. Omit private paths and scans.</p>
 </section>
 </main>
-<footer><span>Resonance B27 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
+<footer><span>Resonance B28 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
 </body></html>
