@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1016">
 <meta name="description" content="Download the Resonance desktop fMRI viewer beta and explore a 64-frame checkerboard scan on Mac, Windows or Linux.">
-<title>Resonance · B17 desktop beta</title>
+<title>Resonance · B18 desktop beta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eef5fa;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1280px,90%);margin:auto}
 header,footer,.brand,.cta,.status,figcaption{display:flex;align-items:center;gap:12px}header,footer,figcaption{justify-content:space-between}
@@ -27,7 +27,7 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <body>
 <header>
 <div class="brand"><svg aria-hidden="true" width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 17h5m4-7v14m6-21v28m6-24v20m6-15v10m5-5h4"/></svg>Resonance</div>
-<div class="status"><span class="dot"></span>Desktop beta / B17</div>
+<div class="status"><span class="dot"></span>Desktop beta / B18</div>
 </header>
 <main>
 <section class="hero">
@@ -35,7 +35,7 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <div class="tag">4D fMRI viewer</div>
 <h1>Explore a <br>brain scan <br><span>over time.</span></h1>
 <p class="intro">Rotate a 3D volume, follow linked slices and click a voxel to see its signal across 64 frames. The sample scan runs locally on your computer.</p>
-<a class="cta" href="/Resonance-B17.zip" download><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Download B17 beta</a>
+<a class="cta" href="/Resonance-B18.zip" download><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Download B18 beta</a>
 <small>ZIP · 9.6 MB · macOS, Windows and Linux</small>
 </div>
 <figure><img src="/viewer.png" width="1340" height="840" alt="The Resonance desktop viewer displaying the included scan, linked slice views and voxel signal"><figcaption><span>Checkerboard experiment</span><span>64 frames · 2 s per frame</span></figcaption></figure>
@@ -49,10 +49,13 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <article><h3>Linux</h3><p>On an x86-64 or ARM64 desktop, run <strong>sh "Install Linux.sh"</strong> in the extracted folder. See the included notes for Qt requirements.</p></article>
 </div>
 <p>This unsigned research preview opens the bundled sample. If your system blocks installation, keep security protections enabled and report the message to your test coordinator. Native Mac and Linux testing is pending.</p>
-<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><code>76f2714160f52e23fda6b2382dbabe0734ff8d644aa73685f74e67d87cade75b</code><p><a href="/Resonance-B17.zip.sha256" download>Download checksum</a></p></details>
+<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><code>b20e1496fbb0f7c937a400752f4c430a63c41d658ec1e2f8046c77e9b052f831</code><p><a href="/Resonance-B18.zip.sha256" download>Download checksum</a></p></details>
+<details><summary>What changed in B18?</summary>
+<p>This release adds personal response calibration and cross-study checks for shared signals. The research team evaluated 98 held-out runs. The download includes the analysis code and one public sample for testing the viewer. Study-specific data and research results stay outside the package.</p>
+<p>Already have B17? Install B18 alongside it and use the new <strong>Resonance B18</strong> launcher.</p></details>
 <h2>What to test</h2>
 <p>Play several frames, click a voxel and check that all three slices follow it. Reopen the viewer offline and try the CPU launcher. Share your OS version, graphics adapter and any errors with your test coordinator. Omit private paths and scans.</p>
 </section>
 </main>
-<footer><span>Resonance B17 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
+<footer><span>Resonance B18 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
 </body></html>
