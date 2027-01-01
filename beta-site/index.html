@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1016">
 <meta name="description" content="Download the Resonance desktop fMRI viewer beta and explore a 64-frame checkerboard scan on Mac, Windows or Linux.">
-<title>Resonance · B34 desktop beta</title>
+<title>Resonance · B35 desktop beta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eef5fa;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1280px,90%);margin:auto}
 header,footer,.brand,.cta,.status,figcaption{display:flex;align-items:center;gap:12px}header,footer,figcaption{justify-content:space-between}
@@ -23,12 +23,13 @@ article{border-left:2px solid #375061;padding-left:20px}article p{font-size:15px
 details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:anywhere}#mac code{display:block;user-select:all;background:#080f18;padding:16px;border-radius:10px;color:#b1f7e9}#mac{scroll-margin-top:20px}#mac li{margin-bottom:10px;line-height:1.55}footer{font-size:14px;flex-wrap:wrap}footer a{color:#c0ccda}
 @media(max-width:900px){.hero,.systems{grid-template-columns:1fr;gap:32px}.intro{max-width:600px}h1 br{display:none}h1{font-size:clamp(46px,9vw,76px)}.status,figcaption{font-size:11px}.hero{margin:44px 0}.brand{font-size:18px}.brand svg{width:30px}}
 .downloads{display:flex;flex-wrap:wrap;gap:10px;margin:23px 0 12px}.downloads a{margin:0;font-size:16px;padding:12px 17px;gap:8px}.downloads a.secondary{background:#182934;color:#a1efde;border:1px solid #345059}.downloads a.secondary:hover{background:#2b4855}#mac{padding:25px 0}#mac code{-webkit-user-select:all}#mac .cta{margin:16px 0}#mac ol{padding-left:22px}details code{display:block;margin-bottom:14px}
+#mac{padding:0 0 0 20px}.systems article{scroll-margin-top:24px}.systems article .cta{display:flex;gap:16px;font-size:15px;margin:16px 0 6px;padding:11px 15px}.systems article small{font-size:12px}.notice{padding:16px 20px;border:1px solid #46524e;border-radius:8px;background:#151f24;color:#d7e4e6}.systems article:target{border-color:#82e4d1}.setup h2{margin-top:24px}details code{color:#d9e4ef;margin-top:6px}
 </style>
 </head>
 <body>
 <header>
 <div class="brand"><svg aria-hidden="true" width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 17h5m4-7v14m6-21v28m6-24v20m6-15v10m5-5h4"/></svg>Resonance</div>
-<div class="status"><span class="dot"></span>Desktop beta / B34</div>
+<div class="status"><span class="dot"></span>Desktop beta / B35</div>
 </header>
 <main>
 <section class="hero">
@@ -37,40 +38,39 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <h1>Explore a <br>brain scan <br><span>over time.</span></h1>
 <p class="intro">Rotate a 3D volume, follow linked slices and click a voxel to see its signal across 64 frames. The sample scan runs locally on your computer.</p>
 <div class="downloads" aria-label="Beta downloads">
-<a class="cta" href="#mac">Mac setup ↓</a>
-<a class="cta secondary" href="/Resonance-B34-Windows.zip" download>Windows ↓</a>
-<a class="cta secondary" href="/Resonance-B34-Linux.zip" download>Linux ↓</a>
+<a class="cta" href="#windows">Windows</a>
+<a class="cta secondary" href="#mac">Mac</a>
+<a class="cta secondary" href="#linux">Linux</a>
 </div>
-<small>Separate ZIPs · 9.6 MB each · Online setup</small>
+<small>Native installers · Includes Python and the sample scan</small>
 </div>
 <figure><img src="/viewer.png" width="1340" height="840" alt="The Resonance desktop viewer displaying the included scan, linked slice views and voxel signal"><figcaption><span>Checkerboard experiment</span><span>64 frames · 2 s per frame</span></figcaption></figure>
 </section>
 <section class="setup">
-<h2>Install the viewer</h2>
-<p>Extract the entire ZIP and read <strong>START HERE.txt</strong>. Keep the payload folder beside the installer. First setup requires internet access and 2 GB of free space.</p>
+<h2>Choose your installer</h2>
+<p>Open the downloaded installer, follow the prompts and launch <strong>Resonance B35</strong> from your apps. No ZIP extraction, Terminal commands or Python setup required.</p>
 <div class="systems">
-<article><h3>macOS</h3><p>On macOS 13 or later, use <a href="#mac">Python 3.13 and pip</a>. Use the Mac download below.</p></article>
-<article><h3>Windows</h3><p>On Windows 10 or 11 x64, open <strong>Install Windows.cmd</strong>. Keep the window open until setup finishes.</p></article>
-<article><h3>Linux</h3><p>On an x86-64 or ARM64 desktop, run <strong>sh "Install Linux.sh"</strong> in the extracted folder. Qt requires EGL, OpenGL and xkbcommon. On Ubuntu check for libegl1, libgl1, libopengl0, libxkbcommon0 and libxcb-cursor0 before setup.</p></article>
+<article id="windows"><h3>Windows</h3>
+<p>Windows 10 or 11 on Intel or AMD. Open the MSI and choose Install. Find the viewer in Start. If graphics fail, try Resonance B35 CPU.</p>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B35/Resonance-B35-Windows-x64.msi">Windows x64 ↓</a><small>MSI · 110 MB</small></article>
+<article id="mac"><h3>Mac</h3>
+<p>Check Apple menu → About This Mac. Choose Apple silicon for an M-series chip or Intel for an Intel processor. Open the PKG, then launch Resonance from Applications.</p>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B35/Resonance-B35-Mac-arm64.pkg">Apple silicon ↓</a><small>PKG · 88 MB</small>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B35/Resonance-B35-Mac-x86_64.pkg">Intel Mac ↓</a><small>PKG · 95 MB</small></article>
+<article id="linux"><h3>Linux</h3>
+<p>For Ubuntu 24.04 desktops. Open the DEB in your software installer. You may need a network connection for graphics libraries.</p>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B35/Resonance-B35-Linux-amd64.deb">Intel / AMD ↓</a><small>DEB · 130 MB</small>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B35/Resonance-B35-Linux-arm64.deb">ARM64 ↓</a><small>DEB · 125 MB</small></article>
 </div>
-<div id="mac"><h3>Mac setup · Apple silicon and Intel</h3>
-<p>Check <strong>Apple menu → About This Mac</strong> first. This preview requires macOS 13 or later. If the version is older, please report it to your coordinator.</p>
-<a class="cta" href="/Resonance-B34-Mac.zip" download>Download B34 for Mac ↓</a>
-<ol><li>Verify the ZIP checksum below and extract it. Open <strong>START HERE.txt</strong> in <strong>Resonance-B34</strong>. It opens as text. Leave the <strong>payload</strong> folder closed. If you see “Checkerboard fMRI preview” in an editor, you’re reading the scan credits. Continue with the steps here. Keep Gatekeeper enabled.</li>
-<li>Install the standard <a href="https://www.python.org/downloads/macos/">Python 3.13 universal2 package</a> from Python.org if needed. Choose the latest 3.13 release. Follow its certificate setup instructions.</li>
-<li>In Finder select the extracted <strong>Resonance-B34</strong> folder. Choose <strong>Finder → Services → New Terminal at Folder</strong>. Copy this entire line, paste it into Terminal and press Return.</li></ol>
-<code>V="$HOME/Library/Application Support/Resonance-B34/viewer" &amp;&amp; { test -f payload/requirements-mac.txt || { echo "Open Terminal at the extracted Resonance-B34 folder and try again."; false; }; } &amp;&amp; python3.13 -I -m venv "$V" &amp;&amp; "$V/bin/python" -I -m pip install --require-hashes -r payload/requirements-mac.txt &amp;&amp; "$V/bin/python" -I -m resonance.mac_preview</code>
-<p>The viewer should open automatically and show three brain slices and a 3D view. Keep Python 3.13 installed. For offline use open <strong>Resonance B34</strong> or <strong>Resonance B34 CPU</strong> in your home Applications folder.</p></div>
-<p>This unsigned research preview opens the bundled sample. If your system blocks installation, keep security protections enabled and report the message to your test coordinator. This preview has no Apple notarization. Linux desktop testing is pending.</p>
-<details><summary>Verify the download</summary><p>Compare the SHA-256 digest with the one provided by your test coordinator.</p><a href="/Resonance-B34-Mac.zip.sha256" download>Mac checksum</a><code>d2b92a0f50cb9b299bc0b80f57be75959f298c7483699de77e126be4b2f92f44</code>
-<a href="/Resonance-B34-Windows.zip.sha256" download>Windows checksum</a><code>582205613df451ab4df5d8eb81cba33aab6963c6a0feae273d9b09176db07bef</code>
-<a href="/Resonance-B34-Linux.zip.sha256" download>Linux checksum</a><code>298918f3393a2c2fe9f87caaee9a8a774c1f8b14eca4a59271e162e91e340622</code></details>
-<details><summary>What changed in B34?</summary>
-<p>B34 tests auditory amplitude correction in two new participants and combines nearby and distant tissue review around Heschl’s gyrus. It also evaluates individual boundary uncertainty. The download includes the analysis code and the public checkerboard sample. The comparison viewers use separately prepared research data. Mac setup begins in START HERE.txt.</p>
-<p>Already have B33? Install B34 alongside it and use the new <strong>Resonance B34</strong> launcher.</p></details>
+<p class="notice">This research preview is unsigned. Apple has not notarized the Mac installer. Windows or macOS may block it. Keep security settings enabled and report any warning to your test coordinator.</p>
+<details><summary>Verify your download</summary>
+<p>Compare the SHA-256 for your installer with the value below.</p>
+<p>Resonance-B35-Windows-x64.msi</p><code>1ee976c0942e3d3c117c0d2fd300e5ce03cef7811f0eff6438bbf1f3afe12089</code><p>Resonance-B35-Mac-arm64.pkg</p><code>c4bb34646d75880dbb4c39efa97a2a2c873cea9eeadac984d0865c0e519ef033</code><p>Resonance-B35-Mac-x86_64.pkg</p><code>03309401373ce1d982d3e3f2df70118761d77c03e849576172206b58fa905ec2</code><p>Resonance-B35-Linux-amd64.deb</p><code>9b751e1090370a334adc3906734e6333bba95b57c6970c6db7306ef803f95738</code><p>Resonance-B35-Linux-arm64.deb</p><code>07e399a7a97952b9f86758dfb19c1616bd79a2fd428fe0af0fa7ead9ce6129ee</code></details>
+<details><summary>What changed in B35?</summary>
+<p>Each desktop package includes the viewer runtime and a public 64-frame scan. This release also tests auditory event timing, nearby tissue detection and boundary uncertainty. Study comparisons use separate local data.</p></details>
 <h2>What to test</h2>
-<p>Play several frames, click a voxel and check that all three slices follow it. Reopen the viewer offline and try the CPU launcher. Share your OS version, graphics adapter and any errors with your test coordinator. Omit private paths and scans.</p>
+<p>Play several frames, click a voxel and check that all three slices follow it. Close the viewer and reopen it offline. Share your OS version, graphics adapter and any errors with your test coordinator. Omit private paths and scans.</p>
 </section>
 </main>
-<footer><span>Resonance B34 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
+<footer><span>Resonance B35 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
 </body></html>
