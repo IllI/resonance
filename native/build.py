@@ -151,7 +151,7 @@ def smoke(exe):
     print("Installed viewer rendered frames 0 and 63 on CPU and auto", flush=True)
 
 
-TITLE = "Resonance B37"
+TITLE = "Resonance B38"
 OUT = Path("output")
 APP = Path("dist") / TITLE
 if __name__ == "__main__":
@@ -159,7 +159,7 @@ if __name__ == "__main__":
     OUT.mkdir()
     prepare()
     if sys.platform == "win32":
-        target = (OUT / "Resonance-B37-Windows-x64.msi").resolve()
+        target = (OUT / "Resonance-B38-Windows-x64.msi").resolve()
         sign_windows(APP / (TITLE + ".exe"))
         run("dotnet", "tool", "install", "--tool-path", "tools", "wix", "--version", "5.0.2")
         wix = Path("tools/wix.exe").resolve()
@@ -196,7 +196,7 @@ if __name__ == "__main__":
         assert not exe.exists()
     elif sys.platform == "darwin":
         arch = platform.machine()
-        target = OUT / f"Resonance-B37-Mac-{arch}.pkg"
+        target = OUT / f"Resonance-B38-Mac-{arch}.pkg"
         bundle = APP.with_suffix(".app")
         import plistlib
 
@@ -225,7 +225,7 @@ if __name__ == "__main__":
             "--identifier",
             "org.resonance.fmri.preview.pkg",
             "--version",
-            "0.2.37",
+            "0.2.38",
             "--component-plist",
             plist,
             "viewer.pkg",
@@ -247,12 +247,12 @@ if __name__ == "__main__":
         smoke(installed / "Contents/MacOS" / TITLE)
     else:
         arch = subprocess.check_output(["dpkg", "--print-architecture"], text=True).strip()
-        target = OUT / f"Resonance-B37-Linux-{arch}.deb"
+        target = OUT / f"Resonance-B38-Linux-{arch}.deb"
         base = Path("deb")
-        shutil.copytree(APP, base / "opt/resonance-b37", symlinks=True)
+        shutil.copytree(APP, base / "opt/resonance-b38", symlinks=True)
         (base / "DEBIAN").mkdir()
-        (base / "DEBIAN/control").write_text(f"""Package: resonance-b37
-Version: 0.2.37
+        (base / "DEBIAN/control").write_text(f"""Package: resonance-b38
+Version: 0.2.38
 Architecture: {arch}
 Maintainer: Resonance <noreply@github.com>
 Depends: libc6 (>= 2.39), libegl1, libgl1, libopengl0, libxkbcommon0, libxkbcommon-x11-0, libxcb-cursor0, libdbus-1-3, libfontconfig1, libxcb-icccm4, libxcb-keysyms1, libxcb-shape0, libxcb-xinerama0, libxcb-randr0, libxcb-render-util0, libx11-xcb1
@@ -262,16 +262,16 @@ Description: Resonance research viewer with checkerboard fMRI preview
         menu.mkdir(parents=True)
         for suffix, args in (("", ""), (" CPU", " --cpu")):
             (
-                menu / ("resonance-b37" + args.strip() + ".desktop")
+                menu / ("resonance-b38" + args.strip() + ".desktop")
             ).write_text(f"""[Desktop Entry]
 Type=Application
 Name={TITLE}{suffix}
-Exec="/opt/resonance-b37/{TITLE}"{args}
+Exec="/opt/resonance-b38/{TITLE}"{args}
 Terminal=false
 Categories=Science;
 """)
         run("dpkg-deb", "--root-owner-group", "--build", base, target)
         run("sudo", "apt-get", "install", "-y", "./" + str(target))
-        smoke(Path("/opt/resonance-b37") / TITLE)
-        run("sudo", "dpkg", "-r", "resonance-b37")
+        smoke(Path("/opt/resonance-b38") / TITLE)
+        run("sudo", "dpkg", "-r", "resonance-b38")
     print(target, hashlib.sha256(target.read_bytes()).hexdigest())

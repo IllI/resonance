@@ -64,7 +64,7 @@ jobs:
         run: |
           set -eu
           for name in Windows-x64.msi Mac-arm64.pkg Mac-x86_64.pkg Linux-arm64.deb Linux-amd64.deb; do
-            test -s "installers/Resonance-B37-$name"
+            test -s "installers/Resonance-B38-$name"
           done
           test "$(find installers -type f | wc -l)" -eq 5
       - name: Attest tested installer digests
@@ -80,10 +80,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          cp "$BUNDLE" Resonance-B37.sigstore.json
-          sha256sum Resonance-B37.sigstore.json
+          cp "$BUNDLE" Resonance-B38.sigstore.json
+          sha256sum Resonance-B38.sigstore.json
           for p in installers/*; do
-            gh attestation verify "$p" --bundle Resonance-B37.sigstore.json --repo "$GITHUB_REPOSITORY" --deny-self-hosted-runners --source-digest "$GITHUB_SHA" --source-ref refs/heads/beta --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/native.yml"
+            gh attestation verify "$p" --bundle Resonance-B38.sigstore.json --repo "$GITHUB_REPOSITORY" --deny-self-hosted-runners --source-digest "$GITHUB_SHA" --source-ref refs/heads/beta --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/native.yml"
             for wait in 0 10 30; do
               sleep "$wait"
               if gh attestation verify "$p" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref refs/heads/beta --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/native.yml"; then
@@ -95,5 +95,5 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: verified-signature
-          path: Resonance-B37.sigstore.json
+          path: Resonance-B38.sigstore.json
           if-no-files-found: error
