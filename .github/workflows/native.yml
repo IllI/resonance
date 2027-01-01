@@ -64,10 +64,11 @@ jobs:
         run: |
           set -eu
           for name in Windows-x64.msi Mac-arm64.pkg Mac-x86_64.pkg Linux-arm64.deb Linux-amd64.deb; do
-            test -s "installers/Resonance-B36-$name"
+            test -s "installers/Resonance-B37-$name"
           done
           test "$(find installers -type f | wc -l)" -eq 5
       - name: Attest tested installer digests
+        id: record
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: installers/*
@@ -75,10 +76,14 @@ jobs:
       - name: Verify signed release provenance
         shell: bash
         env:
+          BUNDLE: ${{ steps.record.outputs.bundle-path }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          cp "$BUNDLE" Resonance-B37.sigstore.json
+          sha256sum Resonance-B37.sigstore.json
           for p in installers/*; do
+            gh attestation verify "$p" --bundle Resonance-B37.sigstore.json --repo "$GITHUB_REPOSITORY" --deny-self-hosted-runners --source-digest "$GITHUB_SHA" --source-ref refs/heads/beta --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/native.yml"
             for wait in 0 10 30; do
               sleep "$wait"
               if gh attestation verify "$p" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref refs/heads/beta --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/native.yml"; then
@@ -87,3 +92,8 @@ jobs:
               if [ "$wait" = 30 ]; then exit 1; fi
             done
           done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: verified-signature
+          path: Resonance-B37.sigstore.json
+          if-no-files-found: error
