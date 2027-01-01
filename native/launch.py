@@ -50,6 +50,12 @@ def main():
             app.processEvents()
     except Exception as exc:
         if check:
+            if os.environ.get("RESONANCE_CI_SMOKE") == "1":
+                import traceback
+
+                with open("smoke-failure.txt", "x", encoding="utf8") as f:
+                    traceback.print_exc(file=f)
+                return 1
             raise
         QMessageBox.critical(None, "Resonance could not start", str(exc))
         return 1

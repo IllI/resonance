@@ -77,7 +77,7 @@ def smoke(exe):
     run(
         exe.resolve(),
         "--smoke",
-        env=dict(os.environ, QT_QPA_PLATFORM="offscreen"),
+        env=dict(os.environ, QT_QPA_PLATFORM="offscreen", RESONANCE_CI_SMOKE="1"),
         cwd=OUT,
         timeout=180,
     )
@@ -128,7 +128,34 @@ if __name__ == "__main__":
         arch = platform.machine()
         target = OUT / f"Resonance-B35-Mac-{arch}.pkg"
         bundle = APP.with_suffix(".app")
-        run("productbuild", "--component", bundle, "/Applications", target)
+        import plistlib
+
+        stage = Path("package-root")
+        stage.mkdir()
+        bundle.rename(stage / bundle.name)
+        plist = Path("components.plist")
+        run("pkgbuild", "--analyze", "--root", stage, plist)
+        components = plistlib.loads(plist.read_bytes())
+        assert any(r["RootRelativeBundlePath"] == bundle.name for r in components)
+        for component in components:
+            component["BundleIsRelocatable"] = False
+            component["BundleOverwriteAction"] = "upgrade"
+        plist.write_bytes(plistlib.dumps(components))
+        run(
+            "pkgbuild",
+            "--root",
+            stage,
+            "--install-location",
+            "/Applications",
+            "--identifier",
+            "org.resonance.fmri.preview.pkg",
+            "--version",
+            "0.2.35",
+            "--component-plist",
+            plist,
+            "viewer.pkg",
+        )
+        run("productbuild", "--package", "viewer.pkg", target)
         run("sudo", "installer", "-pkg", target, "-target", "/")
         installed = Path("/Applications") / bundle.name
         run("plutil", "-lint", installed / "Contents/Info.plist")
