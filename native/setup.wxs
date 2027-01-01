@@ -1,20 +1,20 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
-  <Package Name="Resonance B35" Manufacturer="Resonance" Version="0.2.35"
+  <Package Name="Resonance B36" Manufacturer="Resonance" Version="0.2.36"
            UpgradeCode="79CD501A-0C8B-4CC4-B64A-69E20EB0B052" Scope="perMachine">
     <MajorUpgrade DowngradeErrorMessage="A newer version of Resonance is already installed."/>
     <MediaTemplate EmbedCab="yes"/>
     <StandardDirectory Id="ProgramFiles64Folder">
-      <Directory Id="INSTALLFOLDER" Name="Resonance B35"/>
+      <Directory Id="INSTALLFOLDER" Name="Resonance B36"/>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder">
       <Component Id="Launchers" Guid="96BE09D9-7D08-4C8E-88A1-FD3696F31A46">
-        <Shortcut Id="Start" Name="Resonance B35" Target="[INSTALLFOLDER]Resonance B35.exe" WorkingDirectory="INSTALLFOLDER"/>
-        <Shortcut Id="Cpu" Name="Resonance B35 CPU" Target="[INSTALLFOLDER]Resonance B35.exe" Arguments="--cpu" WorkingDirectory="INSTALLFOLDER"/>
-        <RegistryValue Root="HKLM" Key="Software\Resonance\B35" Name="Installed" Value="1" Type="integer" KeyPath="yes"/>
+        <Shortcut Id="Start" Name="Resonance B36" Target="[INSTALLFOLDER]Resonance B36.exe" WorkingDirectory="INSTALLFOLDER"/>
+        <Shortcut Id="Cpu" Name="Resonance B36 CPU" Target="[INSTALLFOLDER]Resonance B36.exe" Arguments="--cpu" WorkingDirectory="INSTALLFOLDER"/>
+        <RegistryValue Root="HKLM" Key="Software\Resonance\B36" Name="Installed" Value="1" Type="integer" KeyPath="yes"/>
       </Component>
     </StandardDirectory>
     <Feature Id="Viewer" Title="Viewer and sample">
-      <Files Directory="INSTALLFOLDER" Include="dist\Resonance B35\**"/>
+      <Files Directory="INSTALLFOLDER" Include="dist\Resonance B36\**"/>
       <ComponentRef Id="Launchers"/>
     </Feature>
     <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER"/>

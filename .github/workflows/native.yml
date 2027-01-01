@@ -44,3 +44,46 @@ jobs:
           path: native/output/*
           compression-level: 0
           if-no-files-found: error
+  provenance:
+    name: Sign and verify native build provenance
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: native-*
+          path: installers
+          merge-multiple: true
+      - name: Require all five packages
+        shell: bash
+        run: |
+          set -eu
+          for name in Windows-x64.msi Mac-arm64.pkg Mac-x86_64.pkg Linux-arm64.deb Linux-amd64.deb; do
+            test -s "installers/Resonance-B36-$name"
+          done
+          test "$(find installers -type f | wc -l)" -eq 5
+      - name: Attest tested installer digests
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: installers/*
+          create-storage-record: false
+      - name: Verify signed release provenance
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for p in installers/*; do
+            for wait in 0 10 30; do
+              sleep "$wait"
+              if gh attestation verify "$p" --repo "$GITHUB_REPOSITORY" --source-digest "$GITHUB_SHA" --source-ref refs/heads/beta --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/native.yml"; then
+                break
+              fi
+              if [ "$wait" = 30 ]; then exit 1; fi
+            done
+          done

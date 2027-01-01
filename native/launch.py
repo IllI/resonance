@@ -30,7 +30,7 @@ def main():
             raise ValueError("Sample checksum mismatch. Please reinstall Resonance.")
         for mode in ("cpu", "auto") if check else ("cpu" if "--cpu" in sys.argv else "auto",):
             win = sample_window(path, mode)
-            win.setWindowTitle("Resonance B35 · Checkerboard preview")
+            win.setWindowTitle("Resonance B36 · Checkerboard preview")
             win.show()
             if not check:
                 return app.exec()

@@ -15,6 +15,68 @@ def run(*args, **kwargs):
     return subprocess.run(args, check=True, **kwargs)
 
 
+def signing_options():
+    """Use identities provisioned on a trusted builder. Never import credentials here."""
+    mode = os.environ.get("RESONANCE_SIGNING", "preview")
+    if mode == "preview":
+        return {}
+    if mode != "publisher":
+        raise ValueError("Unknown signing mode")
+    keys = {
+        "win32": ("WIN_CERT_SHA1", "WIN_TIMESTAMP_URL"),
+        "darwin": ("MAC_APP_IDENTITY", "MAC_INSTALLER_IDENTITY", "MAC_NOTARY_PROFILE"),
+    }
+    if sys.platform not in keys or not all(
+        os.environ.get(k, "").strip() for k in keys[sys.platform]
+    ):
+        raise ValueError("Publisher signing requires a provisioned platform identity")
+    config = {k: os.environ[k] for k in keys[sys.platform]}
+    if sys.platform == "win32":
+        import re
+
+        if not re.fullmatch("[0-9a-fA-F]{40}", config["WIN_CERT_SHA1"]) or not config[
+            "WIN_TIMESTAMP_URL"
+        ].startswith("https://"):
+            raise ValueError("Specify certificate thumbprint and HTTPS timestamp service")
+    elif not config["MAC_APP_IDENTITY"].startswith("Developer ID Application: ") or not config[
+        "MAC_INSTALLER_IDENTITY"
+    ].startswith("Developer ID Installer: "):
+        raise ValueError("Expected Apple Developer ID identities")
+    return config
+
+
+def sign_windows(path):
+    if signing:
+        run(
+            "signtool",
+            "sign",
+            "/sha1",
+            signing["WIN_CERT_SHA1"],
+            "/fd",
+            "SHA256",
+            "/tr",
+            signing["WIN_TIMESTAMP_URL"],
+            "/td",
+            "SHA256",
+            path,
+        )
+        run("signtool", "verify", "/pa", "/all", "/v", path)
+
+
+def notarize(submission, staple):
+    run(
+        "xcrun",
+        "notarytool",
+        "submit",
+        submission,
+        "--keychain-profile",
+        signing["MAC_NOTARY_PROFILE"],
+        "--wait",
+    )
+    run("xcrun", "stapler", "staple", staple)
+    run("xcrun", "stapler", "validate", staple)
+
+
 def prepare():
     python = sys.executable
     (wheel,) = Path(".").glob("resonance_fmri-*.whl")
@@ -45,6 +107,11 @@ def prepare():
         "-m",
         "PyInstaller",
         "--windowed",
+        *(
+            ["--codesign-identity", signing["MAC_APP_IDENTITY"]]
+            if "MAC_APP_IDENTITY" in signing
+            else []
+        ),
         "--onedir",
         "--noupx",
         "--name",
@@ -84,14 +151,16 @@ def smoke(exe):
     print("Installed viewer rendered frames 0 and 63 on CPU and auto", flush=True)
 
 
-TITLE = "Resonance B35"
+TITLE = "Resonance B36"
 OUT = Path("output")
 APP = Path("dist") / TITLE
 if __name__ == "__main__":
+    signing = signing_options()
     OUT.mkdir()
     prepare()
     if sys.platform == "win32":
-        target = (OUT / "Resonance-B35-Windows-x64.msi").resolve()
+        target = (OUT / "Resonance-B36-Windows-x64.msi").resolve()
+        sign_windows(APP / (TITLE + ".exe"))
         run("dotnet", "tool", "install", "--tool-path", "tools", "wix", "--version", "5.0.2")
         wix = Path("tools/wix.exe").resolve()
         run(wix, "extension", "add", "WixToolset.UI.wixext/5.0.2")
@@ -108,6 +177,7 @@ if __name__ == "__main__":
             "-pdbtype",
             "none",
         )
+        sign_windows(target)
         log = Path("install.log").resolve()
         try:
             run("msiexec.exe", "/i", target, "/qn", "/norestart", "/l*v", log)
@@ -126,10 +196,15 @@ if __name__ == "__main__":
         assert not exe.exists()
     elif sys.platform == "darwin":
         arch = platform.machine()
-        target = OUT / f"Resonance-B35-Mac-{arch}.pkg"
+        target = OUT / f"Resonance-B36-Mac-{arch}.pkg"
         bundle = APP.with_suffix(".app")
         import plistlib
 
+        if signing:
+            run("codesign", "--verify", "--deep", "--strict", bundle)
+            run("ditto", "-c", "-k", "--keepParent", bundle, "application.zip")
+            notarize("application.zip", bundle)
+            run("spctl", "--assess", "--type", "execute", bundle)
         stage = Path("package-root")
         stage.mkdir()
         bundle.rename(stage / bundle.name)
@@ -150,24 +225,34 @@ if __name__ == "__main__":
             "--identifier",
             "org.resonance.fmri.preview.pkg",
             "--version",
-            "0.2.35",
+            "0.2.36",
             "--component-plist",
             plist,
             "viewer.pkg",
         )
-        run("productbuild", "--package", "viewer.pkg", target)
+        run(
+            "productbuild",
+            "--package",
+            "viewer.pkg",
+            *(["--sign", signing["MAC_INSTALLER_IDENTITY"]] if signing else []),
+            target,
+        )
+        if signing:
+            run("pkgutil", "--check-signature", target)
+            notarize(target, target)
+            run("spctl", "--assess", "--type", "install", target)
         run("sudo", "installer", "-pkg", target, "-target", "/")
         installed = Path("/Applications") / bundle.name
         run("plutil", "-lint", installed / "Contents/Info.plist")
         smoke(installed / "Contents/MacOS" / TITLE)
     else:
         arch = subprocess.check_output(["dpkg", "--print-architecture"], text=True).strip()
-        target = OUT / f"Resonance-B35-Linux-{arch}.deb"
+        target = OUT / f"Resonance-B36-Linux-{arch}.deb"
         base = Path("deb")
-        shutil.copytree(APP, base / "opt/resonance-b35", symlinks=True)
+        shutil.copytree(APP, base / "opt/resonance-b36", symlinks=True)
         (base / "DEBIAN").mkdir()
-        (base / "DEBIAN/control").write_text(f"""Package: resonance-b35
-Version: 0.2.35
+        (base / "DEBIAN/control").write_text(f"""Package: resonance-b36
+Version: 0.2.36
 Architecture: {arch}
 Maintainer: Resonance <noreply@github.com>
 Depends: libc6 (>= 2.39), libegl1, libgl1, libopengl0, libxkbcommon0, libxkbcommon-x11-0, libxcb-cursor0, libdbus-1-3, libfontconfig1, libxcb-icccm4, libxcb-keysyms1, libxcb-shape0, libxcb-xinerama0, libxcb-randr0, libxcb-render-util0, libx11-xcb1
@@ -177,16 +262,16 @@ Description: Resonance research viewer with checkerboard fMRI preview
         menu.mkdir(parents=True)
         for suffix, args in (("", ""), (" CPU", " --cpu")):
             (
-                menu / ("resonance-b35" + args.strip() + ".desktop")
+                menu / ("resonance-b36" + args.strip() + ".desktop")
             ).write_text(f"""[Desktop Entry]
 Type=Application
 Name={TITLE}{suffix}
-Exec="/opt/resonance-b35/{TITLE}"{args}
+Exec="/opt/resonance-b36/{TITLE}"{args}
 Terminal=false
 Categories=Science;
 """)
         run("dpkg-deb", "--root-owner-group", "--build", base, target)
         run("sudo", "apt-get", "install", "-y", "./" + str(target))
-        smoke(Path("/opt/resonance-b35") / TITLE)
-        run("sudo", "dpkg", "-r", "resonance-b35")
+        smoke(Path("/opt/resonance-b36") / TITLE)
+        run("sudo", "dpkg", "-r", "resonance-b36")
     print(target, hashlib.sha256(target.read_bytes()).hexdigest())
