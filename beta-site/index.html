@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1016">
 <meta name="description" content="Download the Resonance desktop fMRI viewer beta and explore a 64-frame checkerboard scan on Mac, Windows or Linux.">
-<title>Resonance · B40 desktop beta</title>
+<title>Resonance · B41 desktop beta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eef5fa;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1280px,90%);margin:auto}
 header,footer,.brand,.cta,.status,figcaption{display:flex;align-items:center;gap:12px}header,footer,figcaption{justify-content:space-between}
@@ -29,7 +29,7 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 <body>
 <header>
 <div class="brand"><svg aria-hidden="true" width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M2 17h5m4-7v14m6-21v28m6-24v20m6-15v10m5-5h4"/></svg>Resonance</div>
-<div class="status"><span class="dot"></span>Desktop beta / B40</div>
+<div class="status"><span class="dot"></span>Desktop beta / B41</div>
 </header>
 <main>
 <section class="hero">
@@ -48,30 +48,30 @@ details{margin:20px 0}summary{cursor:pointer;color:#84e7d6}code{overflow-wrap:an
 </section>
 <section class="setup">
 <h2>Choose your installer</h2>
-<p>Open the downloaded installer, follow the prompts and launch <strong>Resonance B40</strong> from your apps. No ZIP extraction, Terminal commands or Python setup required.</p>
+<p>Open the downloaded installer, follow the prompts and launch <strong>Resonance B41</strong> from your apps. No ZIP extraction, Terminal commands or Python setup required.</p>
 <div class="systems">
 <article id="windows"><h3>Windows</h3>
-<p>Windows 10 or 11 on Intel or AMD. Open the MSI and choose Install. Find the viewer in Start. If graphics fail, try Resonance B40 CPU.</p>
-<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B40/Resonance-B40-Windows-x64.msi">Windows x64 ↓</a><small>MSI · 110 MB</small></article>
+<p>Windows 10 or 11 on Intel or AMD. Open the MSI and choose Install. Find the viewer in Start. If graphics fail, try Resonance B41 CPU.</p>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B41/Resonance-B41-Windows-x64.msi">Windows x64 ↓</a><small>MSI · 110 MB</small></article>
 <article id="mac"><h3>Mac</h3>
 <p>Check Apple menu → About This Mac. Choose Apple silicon for an M-series chip or Intel for an Intel processor. Open the PKG, then launch Resonance from Applications.</p>
-<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B40/Resonance-B40-Mac-arm64.pkg">Apple silicon ↓</a><small>PKG · 88 MB</small>
-<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B40/Resonance-B40-Mac-x86_64.pkg">Intel Mac ↓</a><small>PKG · 95 MB</small></article>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B41/Resonance-B41-Mac-arm64.pkg">Apple silicon ↓</a><small>PKG · 88 MB</small>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B41/Resonance-B41-Mac-x86_64.pkg">Intel Mac ↓</a><small>PKG · 95 MB</small></article>
 <article id="linux"><h3>Linux</h3>
 <p>For Ubuntu 24.04 desktops. Open the DEB in your software installer. You may need a network connection for graphics libraries.</p>
-<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B40/Resonance-B40-Linux-amd64.deb">Intel / AMD ↓</a><small>DEB · 130 MB</small>
-<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B40/Resonance-B40-Linux-arm64.deb">ARM64 ↓</a><small>DEB · 125 MB</small></article>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B41/Resonance-B41-Linux-amd64.deb">Intel / AMD ↓</a><small>DEB · 130 MB</small>
+<a class="cta" href="https://github.com/IllI/resonance/releases/download/Resonance-B41/Resonance-B41-Linux-arm64.deb">ARM64 ↓</a><small>DEB · 125 MB</small></article>
 </div>
 <p class="notice">GitHub signed the build records for all five installers. <strong>OS signing pending.</strong> Windows publisher signing, Apple Developer ID signing and Apple notarization are pending. Windows or macOS may block installation. Keep security settings enabled and report any warning to your test coordinator.</p>
 <details><summary>Verify your download</summary>
-<p>Compare your installer’s SHA-256 with the value below. <a href="https://github.com/IllI/resonance/releases/download/Resonance-B40/Resonance-B40.sigstore.json">Download the signature bundle</a> for all five installers or <a href="https://github.com/IllI/resonance/attestations">view GitHub build records</a>.</p>
-<p>Optional verification with a recent GitHub CLI. Replace FILE with your installer filename in the download folder.</p><code>gh attestation verify FILE --bundle Resonance-B40.sigstore.json --repo IllI/resonance --source-ref refs/heads/beta --source-digest d6e382cd6e461772221f9d08887ae7ac6b3657a7 --signer-workflow IllI/resonance/.github/workflows/native.yml --deny-self-hosted-runners</code>
-<p>Resonance-B40-Windows-x64.msi</p><code>825e88733746f664a8972669f8aa2a114c5fbbbc7b2820b113a77b38f842be9e</code><p>Resonance-B40-Mac-arm64.pkg</p><code>feb2c19ff3ac0006b49092b1b90a632139643f365eb32abee7a81339d15d089a</code><p>Resonance-B40-Mac-x86_64.pkg</p><code>3b20bc2e15730311775b03530a58bfe04ee92f9ec083b15ba9eb0664115ccaf1</code><p>Resonance-B40-Linux-amd64.deb</p><code>bcf9b64f57e45c549f001bf63c57a4e0360747ed9a0fa419ad8ea2ae926a4f50</code><p>Resonance-B40-Linux-arm64.deb</p><code>f6e060fb9a8c0503f2d7add6111fb726d16cdd6cad1ed25eb261be5615445b9f</code></details>
-<details><summary>What changed in B40?</summary>
-<p>Each desktop package includes the viewer runtime and a public 64-frame scan. Open the app to explore the sample. The research tools now compare trial types when event schedules look alike and show competing matches for review. Cortical review ranks nearby tissue using its position and surrounding gray and white matter. These checks require local study files and leave them unchanged.</p></details>
+<p>Compare your installer’s SHA-256 with the value below. <a href="https://github.com/IllI/resonance/releases/download/Resonance-B41/Resonance-B41.sigstore.json">Download the signature bundle</a> for all five installers or <a href="https://github.com/IllI/resonance/attestations">view GitHub build records</a>.</p>
+<p>Optional verification with a recent GitHub CLI. Replace FILE with your installer filename in the download folder.</p><code>gh attestation verify FILE --bundle Resonance-B41.sigstore.json --repo IllI/resonance --source-ref refs/heads/beta --source-digest 0cc25aaba05b2035a2aa8bbaff1387ab1b9ef0b0 --signer-workflow IllI/resonance/.github/workflows/native.yml --deny-self-hosted-runners</code>
+<p>Resonance-B41-Windows-x64.msi</p><code>0fa133a9a9ca591b25915dd4a4c4ffd6fc0113ef16cd3d4c63ae7aa1f8eeff3d</code><p>Resonance-B41-Mac-arm64.pkg</p><code>c42aad71abeaa9c4160157397845643227355f35fe261c796f4098ecd2b87740</code><p>Resonance-B41-Mac-x86_64.pkg</p><code>d4f9d8ccb3c9e908894f480a1c85cabb01658475524e747d4a2a0c0f7cdf5bb0</code><p>Resonance-B41-Linux-amd64.deb</p><code>08cc159978a3976cd9ba9d203a84013ced652394a8a86657b2f0f984ba198ed5</code><p>Resonance-B41-Linux-arm64.deb</p><code>2739baa25ea761d41888f5fae9a8d8ae5cade8003187216df70970908cbd0e58</code></details>
+<details><summary>What changed in B41?</summary>
+<p>Each desktop package includes the viewer runtime and a public 64-frame scan. Open the app to explore the sample. The research tools can now check button responses when two schedules share the same timing. Cortical review includes nearby tissue missed by the initial segmentation and checks for confusion with neighboring cortex. These checks require local study files and leave them unchanged.</p></details>
 <h2>What to test</h2>
 <p>Play several frames, click a voxel and check that all three slices follow it. Close the viewer and reopen it offline. Share your OS version, graphics adapter and any errors with your test coordinator. Omit private paths and scans.</p>
 </section>
 </main>
-<footer><span>Resonance B40 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
+<footer><span>Resonance B41 · Research use only</span><a href="https://doi.org/10.18112/openneuro.ds001553.v1.0.1">Sample by Gonzalez-Castillo et al. · OpenNeuro · CC0 ↗</a></footer>
 </body></html>
